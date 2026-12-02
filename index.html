@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Best Staff Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="logo-data.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="panel controls-panel" aria-label="Generator controls">
+          <div class="panel-header">
+            <p class="kicker">Genshiken ITB</p>
+            <h1>Best Staff Generator</h1>
+          </div>
+
+          <form id="post-form" class="form-grid">
+            <label>
+              Month
+              <span class="combo" data-combo="month">
+                <input id="month-input" name="month" type="text" value="May" autocomplete="off">
+                <button type="button" class="combo-button" aria-label="Show all months">▾</button>
+                <span class="combo-menu" role="listbox"></span>
+              </span>
+            </label>
+
+            <label>
+              Title
+              <span class="combo" data-combo="title">
+                <input id="title-input" name="title" type="text" value="Best Staff" autocomplete="off">
+                <button type="button" class="combo-button" aria-label="Show all titles">▾</button>
+                <span class="combo-menu" role="listbox"></span>
+              </span>
+            </label>
+
+            <label>
+              Staff name
+              <input id="staff-name-input" name="staffName" type="text" value="Staff Name" autocomplete="off">
+            </label>
+
+            <label>
+              Department / division
+              <span class="combo" data-combo="department">
+                <input id="department-input" name="department" type="text" value="Human Capital Management" autocomplete="off">
+                <button type="button" class="combo-button" aria-label="Show all departments">▾</button>
+                <span class="combo-menu" role="listbox"></span>
+              </span>
+            </label>
+
+            <label>
+              Staff photo
+              <input id="photo-input" name="photo" type="file" accept="image/*">
+            </label>
+
+            <div class="button-row">
+              <button type="button" id="download-current" class="primary-button">Download PNG</button>
+              <button type="button" id="reset-photo">Clear photo</button>
+            </div>
+          </form>
+
+          <div class="batch-box">
+            <h2>Batch CSV</h2>
+            <p>Columns: <code>month,title,staffName,department,photoFile</code>. Upload staff photos first; <code>photoFile</code> must match a selected file name.</p>
+            <label>
+              Staff photos
+              <input id="batch-photos-input" type="file" accept="image/*" multiple>
+            </label>
+            <label>
+              CSV file
+              <input id="csv-input" type="file" accept=".csv,text/csv">
+            </label>
+            <button type="button" id="download-zip" class="primary-button">Generate ZIP</button>
+          </div>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </aside>
+
+        <section class="preview-panel" aria-label="Generated preview">
+          <div class="preview-toolbar">
+            <span>1080 x 1350 PNG</span>
+            <span id="active-department">Human Capital Management</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="poster-canvas" width="1080" height="1350"></canvas>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
