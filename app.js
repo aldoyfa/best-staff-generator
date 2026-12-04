@@ -3,7 +3,7 @@
 const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1350;
 const FOREGROUND_CENTER_X = CANVAS_WIDTH / 2;
-const LOGO_DIR = "Logos/";
+const LOGO_DIR = "logos/";
 const MONTH_OPTIONS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const TITLE_OPTIONS = ["Best Staff", "Best Kabid", "Best Kadiv", "Best Head"];
 
